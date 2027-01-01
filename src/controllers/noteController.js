@@ -50,7 +50,7 @@ exports.updateNote = async(req, res) => {
         throw new AppError("Provide at least one field to update", 400);
     }
 
-    const note = await Note.findByIdAndUpdate(
+    const note = await Note.findOneAndUpdate(
         {_id: req.params.id, owner: req.user._id},
         updates,
         {new: true, runValidators: true}
