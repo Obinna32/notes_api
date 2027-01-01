@@ -14,7 +14,7 @@ const app = express();
 app.use(helmet());
 app.use(cors());
 if (process.env.NODE_ENV === "development") app.use(morgan("dev"));
-app.use(express.json({ limit: "10kb"}));
+app.use(express.json({ limit: "250kb"}));
 
 app.get("/api/v1/health", (req,res) => {
     res.status(200).json({ status: "success", message: "API is running"});
